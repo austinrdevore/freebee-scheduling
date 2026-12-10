@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="FreeBee.App/FreeBee.App.csproj" Id="cca60b77-4db7-4540-9120-e3e1b3104b02" />
+  <Project Path="FreeBee.core/FreeBee.Core.csproj" Id="0d131f9b-98e7-4917-bfcd-d307fc61c0ec" />
+  <Project Path="FreeBee.Tests/FreeBee.Tests.csproj" Id="0f78399f-e1e0-4945-b358-7e1ab170c3d4" />
+</Solution>
