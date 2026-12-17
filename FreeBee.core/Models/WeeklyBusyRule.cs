@@ -19,7 +19,7 @@ public record WeeklyBusyRule
         {
             throw new ArgumentException("Start date must be before end.", nameof(endDate));
         }
-        else if (string.IsNullOrEmpty(timeZoneId))
+        else if (string.IsNullOrWhiteSpace(timeZoneId))
         {
             throw new ArgumentException("Timezone must be provided", nameof(timeZoneId));
         }
