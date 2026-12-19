@@ -8,8 +8,9 @@ public record WeeklyBusyRule
     public DateOnly StartDate { get; }
     public DateOnly EndDate { get; }
     public string TimeZoneId { get; }
+    public string? Label { get; }
 
-    public WeeklyBusyRule(DayOfWeek dayofWeek, TimeOnly startTime, TimeOnly endTime, DateOnly startDate, DateOnly endDate, string timeZoneId)
+    public WeeklyBusyRule(DayOfWeek dayOfWeek, TimeOnly startTime, TimeOnly endTime, DateOnly startDate, DateOnly endDate, string timeZoneId, string? label = null)
     {
         if (endTime <= startTime)
         {
@@ -24,11 +25,12 @@ public record WeeklyBusyRule
             throw new ArgumentException("Timezone must be provided", nameof(timeZoneId));
         }
 
-        DayOfWeek = dayofWeek;
+        DayOfWeek = dayOfWeek;
         StartTime = startTime;
         EndTime = endTime;
         StartDate = startDate;
         EndDate = endDate;
         TimeZoneId = timeZoneId;
+        Label = label;
     }
 }
