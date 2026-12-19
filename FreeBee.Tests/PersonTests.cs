@@ -26,7 +26,7 @@ public class PersonTests
     public void AddBusyBlock_ValidBlock_IsStored()
     {
         var person = new Person("Isabella");
-        var start = new DateTimeOffset(2026, 9, 2, 6, 30, 0, TimeSpan.FromHours(-5));
+        var start = new DateTimeOffset(2026, 9, 2, 6, 30, 0, TimeSpan.FromHours(-4));
         var block = new BusyBlock(start, start.AddHours(7), "Clinical");
 
         person.AddBusyBlock(block);
@@ -73,12 +73,12 @@ public class PersonTests
     {
         var person = new Person("Isabella");
 
-        var clinicalStart = new DateTimeOffset(2026, 9, 2, 6, 30, 0, TimeSpan.FromHours(-5));
+        var clinicalStart = new DateTimeOffset(2026, 9, 2, 6, 30, 0, TimeSpan.FromHours(-4));
         var clinical = new BusyBlock(clinicalStart, clinicalStart.AddHours(7), "Clinical");
 
         person.AddBusyBlock(clinical);
 
-        var homeworkStart = new DateTimeOffset(2026, 9, 2, 16, 0, 0, TimeSpan.FromHours(-5));
+        var homeworkStart = new DateTimeOffset(2026, 9, 2, 16, 0, 0, TimeSpan.FromHours(-4));
         var homework = new BusyBlock(homeworkStart, homeworkStart.AddHours(1), "Homework");
 
         person.AddBusyBlock(homework);
