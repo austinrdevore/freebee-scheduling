@@ -59,7 +59,7 @@ public class WeeklyBusyRuleTests
         var startDate = new DateOnly(2026, 8, 24);
         var endDate = new DateOnly(2026, 12, 11);
 
-        var rule = new WeeklyBusyRule(DayOfWeek.Monday, startTime, endTime, startDate, endDate, "America/New_York", "Class");
+        var rule = new WeeklyBusyRule(DayOfWeek.Monday, startTime, endTime, startDate, endDate, "America/New_York");
 
         Assert.Equal(DayOfWeek.Monday, rule.DayOfWeek); 
         Assert.Equal(startTime, rule.StartTime);
@@ -67,7 +67,6 @@ public class WeeklyBusyRuleTests
         Assert.Equal(startDate, rule.StartDate);
         Assert.Equal(endDate, rule.EndDate);
         Assert.Equal("America/New_York", rule.TimeZoneId);
-        Assert.Equal("Class", rule.Label);
     }
 
     [Fact]
@@ -93,5 +92,18 @@ public class WeeklyBusyRuleTests
         var ex = Assert.Throws<ArgumentException>(() => new WeeklyBusyRule(DayOfWeek.Monday, startTime, endTime, startDate, endDate, "America/New_York"));
 
         Assert.Equal("endTime", ex.ParamName);
+    }
+
+    [Fact]
+    public void Constructor_WithLabel_StoresLabel()
+    {
+        var startTime = new TimeOnly(13, 30);
+        var endTime = new TimeOnly(14, 20);
+        var startDate = new DateOnly(2026, 8, 24);
+        var endDate = new DateOnly(2026, 12, 11);
+
+        var rule = new WeeklyBusyRule(DayOfWeek.Monday, startTime, endTime, startDate, endDate, "America/New_York", "Class");
+
+        Assert.Equal("Class", rule.Label);
     }
 }
