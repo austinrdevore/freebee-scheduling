@@ -59,7 +59,7 @@ public class WeeklyBusyRuleTests
         var startDate = new DateOnly(2026, 8, 24);
         var endDate = new DateOnly(2026, 12, 11);
 
-        var rule = new WeeklyBusyRule(DayOfWeek.Monday, startTime, endTime, startDate, endDate, "America/New_York");
+        var rule = new WeeklyBusyRule(DayOfWeek.Monday, startTime, endTime, startDate, endDate, "America/New_York", "Class");
 
         Assert.Equal(DayOfWeek.Monday, rule.DayOfWeek); 
         Assert.Equal(startTime, rule.StartTime);
@@ -67,6 +67,7 @@ public class WeeklyBusyRuleTests
         Assert.Equal(startDate, rule.StartDate);
         Assert.Equal(endDate, rule.EndDate);
         Assert.Equal("America/New_York", rule.TimeZoneId);
+        Assert.Equal("Class", rule.Label);
     }
 
     [Fact]
