@@ -13,7 +13,7 @@ public record Person
     {
         if(string.IsNullOrWhiteSpace(name))
         {
-            throw new ArgumentNullException("Name must be provided", nameof(name));
+            throw new ArgumentException("Name must be provided", nameof(name));
         }
 
         Name = name;
