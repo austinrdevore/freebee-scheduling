@@ -80,4 +80,17 @@ public class WeeklyBusyRuleTests
         Assert.Equal(startDate, rule.StartDate);
         Assert.Equal(endDate, rule.EndDate);
     }
+
+    [Fact]
+    public void Constructor_EndTimeEqualsStartTime_Throws()
+    {
+        var startTime = new TimeOnly(12, 0);
+        var endTime = new TimeOnly(12, 0);
+        var startDate = new DateOnly(2026, 1, 5);
+        var endDate = new DateOnly(2026, 9, 4);
+
+        var ex = Assert.Throws<ArgumentException>(() => new WeeklyBusyRule(DayOfWeek.Monday, startTime, endTime, startDate, endDate, "America/New_York"));
+
+        Assert.Equal("endTime", ex.ParamName);
+    }
 }
